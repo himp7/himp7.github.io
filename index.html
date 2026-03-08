@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Himanshu Pandey â Specialist Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,200;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f0eff0;
+      --ink:      #111213;
+      --slate:    #5a6070;
+      --mid:      #9ba3ae;
+      --rule:     #d0d4d9;
+      --accent:   #2f3640;
+      --hover-bg: #e3e5e8;
+      --mono:     'DM Mono', monospace;
+      --sans:     'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* ââ CURSOR (desktop only) ââ */
+    #cursor, #cursor-ring { display: block; }
+    #cursor {
+      position: fixed; top: 0; left: 0;
+      width: 8px; height: 8px;
+      background: var(--ink); border-radius: 50%;
+      pointer-events: none; z-index: 99999; opacity: 0;
+      transform: translate(-50%,-50%);
+      transition: width .18s ease, height .18s ease, background .18s ease, opacity .2s ease;
+    }
+    #cursor-ring {
+      position: fixed; top: 0; left: 0;
+      width: 32px; height: 32px;
+      border: 1.5px solid var(--slate); border-radius: 50%;
+      pointer-events: none; z-index: 99998; opacity: 0;
+      transform: translate(-50%,-50%);
+      transition: width .25s ease, height .25s ease, border-color .2s ease, opacity .2s ease;
+    }
+    body.cursor-hover #cursor { width: 5px; height: 5px; background: var(--slate); }
+    body.cursor-hover #cursor-ring { width: 52px; height: 52px; border-color: var(--ink); }
+
+    /* ââ NAV ââ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 28px 48px;
+      background: var(--bg);
+    }
+    .nav-name {
+      font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--ink); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono); font-size: 10px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--slate); text-decoration: none;
+      position: relative; padding-bottom: 2px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--ink); transition: width .3s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Hamburger button */
+    .nav-burger {
+      display: none;
+      flex-direction: column; justify-content: center; gap: 5px;
+      width: 28px; height: 28px;
+      background: none; border: none; cursor: pointer; padding: 0;
+    }
+    .nav-burger span {
+      display: block; width: 100%; height: 1px;
+      background: var(--ink); transition: all .3s ease;
+    }
+    .nav-burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Mobile menu overlay */
+    .nav-mobile {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--bg); z-index: 190;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 40px; list-style: none;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-family: var(--mono); font-size: 13px; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--slate); text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-mobile a:hover { color: var(--ink); }
+
+    /* ââ SECTIONS ââ */
+    section { padding: 0 48px; }
+
+    /* ââ HERO ââ */
+    #hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: end; padding-bottom: 80px; padding-top: 120px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-left { align-self: end; }
+    .hero-index {
+      font-family: var(--mono); font-size: 10px; letter-spacing: .2em;
+      color: var(--mid); text-transform: uppercase; margin-bottom: 32px;
+    }
+    .hero-name {
+      font-size: clamp(52px, 7vw, 108px); font-weight: 200;
+      line-height: .96; letter-spacing: -.03em; color: var(--ink);
+    }
+    .hero-name em { font-style: italic; font-weight: 200; color: var(--slate); }
+    .hero-right {
+      align-self: end; padding-left: 48px;
+      border-left: 1px solid var(--rule); padding-bottom: 8px;
+    }
+    .hero-meta {
+      font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
+      color: var(--mid); text-transform: uppercase; margin-bottom: 20px;
+    }
+    .hero-descriptor {
+      font-size: 13px; line-height: 1.7; color: var(--slate);
+      max-width: 340px; margin-bottom: 40px;
+    }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-family: var(--mono); font-size: 9px; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--slate);
+      border: 1px solid var(--rule); padding: 5px 12px; transition: all .2s ease;
+    }
+    .tag:hover { border-color: var(--ink); color: var(--ink); background: var(--hover-bg); }
+    .scroll-indicator {
+      margin-top: 60px; display: flex; align-items: center; gap: 12px;
+      font-family: var(--mono); font-size: 9px; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--mid);
+    }
+    .scroll-line {
+      width: 40px; height: 1px; background: var(--mid);
+      position: relative; overflow: hidden;
+    }
+    .scroll-line::after {
+      content: ''; position: absolute; top: 0; left: -100%;
+      width: 100%; height: 100%; background: var(--ink);
+      animation: slide 2s ease infinite;
+    }
+    @keyframes slide { to { left: 100%; } }
+
+    /* ââ SECTION LABEL ââ */
+    .section-label {
+      font-family: var(--mono); font-size: 9px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--mid); padding-top: 6px;
+    }
+
+    /* ââ ABOUT ââ */
+    #about {
+      padding-top: 120px; padding-bottom: 120px;
+      display: grid; grid-template-columns: 200px 1fr 1fr;
+      gap: 0 48px; border-bottom: 1px solid var(--rule); align-items: start;
+    }
+    .about-lead {
+      font-size: clamp(22px, 2.8vw, 36px); font-weight: 200;
+      line-height: 1.25; letter-spacing: -.02em; color: var(--ink);
+    }
+    .about-lead strong { font-weight: 500; color: var(--accent); }
+    .about-body { font-size: 14px; line-height: 1.85; color: var(--slate); padding-top: 6px; }
+    .about-body p + p { margin-top: 20px; }
+
+    /* ââ INTERESTS ââ */
+    #interests {
+      padding-top: 72px; padding-bottom: 72px;
+      border-bottom: 1px solid var(--rule);
+      display: grid; grid-template-columns: 200px 1fr; gap: 48px; align-items: start;
+    }
+    .interests-list { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+    .interest-item { display: flex; align-items: baseline; gap: 8px; }
+    .interest-bullet { font-family: var(--mono); font-size: 9px; color: var(--mid); letter-spacing: .1em; }
+    .interest-label { font-size: 13px; font-weight: 300; color: var(--slate); transition: color .2s; }
+    .interest-item:hover .interest-label { color: var(--ink); }
+
+    /* ââ WORK ââ */
+    #work { padding-top: 120px; padding-bottom: 120px; border-bottom: 1px solid var(--rule); }
+    .work-header { display: grid; grid-template-columns: 200px 1fr; gap: 48px; margin-bottom: 64px; }
+    .work-intro { font-size: 13px; color: var(--slate); line-height: 1.7; max-width: 480px; }
+    .projects-list { display: flex; flex-direction: column; }
+    .project-item {
+      display: grid; grid-template-columns: 200px 1fr 180px;
+      gap: 48px; padding: 36px 0;
+      border-top: 1px solid var(--rule); align-items: start;
+      transition: background .2s ease;
+    }
+    .project-item:hover { background: var(--hover-bg); margin: 0 -48px; padding-left: 48px; padding-right: 48px; }
+    .project-year { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--mid); padding-top: 4px; }
+    .project-title { font-size: 22px; font-weight: 300; letter-spacing: -.02em; color: var(--ink); margin-bottom: 10px; }
+    .project-desc { font-size: 13px; color: var(--slate); line-height: 1.65; }
+    .project-link {
+      display: inline-block; margin-top: 12px;
+      font-family: var(--mono); font-size: 9px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--mid); text-decoration: none;
+      border-bottom: 1px solid var(--rule); padding-bottom: 2px;
+      transition: color .2s, border-color .2s;
+    }
+    .project-link:hover { color: var(--ink); border-color: var(--ink); }
+    .project-tags { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; padding-top: 4px; }
+    .project-tag { font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
+
+    /* ââ RESUME ââ */
+    #resume { padding-top: 120px; padding-bottom: 120px; border-bottom: 1px solid var(--rule); }
+    .resume-header { display: grid; grid-template-columns: 200px 1fr; gap: 48px; margin-bottom: 80px; }
+    .resume-dl-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--ink); border: 1px solid var(--ink);
+      padding: 12px 24px; text-decoration: none; transition: all .2s ease; margin-top: 20px;
+    }
+    .resume-dl-btn:hover { background: var(--ink); color: var(--bg); }
+    .resume-grid { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 0 48px; }
+    .resume-col-title {
+      font-family: var(--mono); font-size: 9px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--mid); margin-bottom: 32px;
+    }
+    .resume-entry { margin-bottom: 36px; }
+    .resume-entry-year { font-family: var(--mono); font-size: 9px; letter-spacing: .12em; color: var(--mid); margin-bottom: 6px; }
+    .resume-entry-title { font-size: 15px; font-weight: 400; color: var(--ink); margin-bottom: 4px; }
+    .resume-entry-place { font-size: 12px; color: var(--slate); margin-bottom: 8px; }
+    .resume-entry-desc { font-size: 12px; color: var(--mid); line-height: 1.65; }
+
+    /* ââ SKILLS BLOCK (inside CV) ââ */
+    .skills-block { margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 32px; }
+    .skills-category { margin-bottom: 20px; }
+    .skills-category:last-child { margin-bottom: 0; }
+    .skills-label {
+      font-family: var(--mono); font-size: 9px; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--mid); margin-bottom: 8px;
+    }
+    .skills-terms { font-size: 12px; font-weight: 300; color: var(--slate); line-height: 2; }
+
+    /* ââ CURRENTLY EXPLORING ââ */
+    .exploring-block { margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 32px; margin-bottom: 48px; }
+    .exploring-prose { font-size: 12px; font-weight: 300; color: var(--slate); line-height: 1.8; }
+
+    /* ââ QUOTE ââ */
+    .quote-block {
+      padding: 80px 48px;
+      border-bottom: 1px solid var(--rule);
+      border-top: 1px solid var(--rule);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+    }
+    .quote-text {
+      font-size: clamp(26px, 4vw, 56px); font-weight: 200; font-style: italic;
+      color: var(--ink); line-height: 1.15; letter-spacing: -.03em; max-width: 800px;
+    }
+    .quote-attr {
+      font-family: var(--mono); font-size: 10px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--mid); margin-top: 24px;
+    }
+
+    /* ââ VALUES GRID ââ */
+    .values-section {
+      padding: 0 48px;
+    }
+    .values-inner {
+      display: grid; grid-template-columns: 200px 1fr;
+      gap: 48px; padding-top: 80px; padding-bottom: 80px;
+      border-bottom: 1px solid var(--rule); align-items: start;
+    }
+    .values-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border-left: 1px solid var(--rule);
+    }
+    .values-tile {
+      padding: 28px 40px;
+      border-bottom: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+    }
+    .values-tile:nth-child(even) { border-right: none; }
+    .values-tile:nth-last-child(-n+2) { border-bottom: none; }
+    .values-tile-label {
+      font-family: var(--mono); font-size: 9px; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--mid); margin-bottom: 10px;
+    }
+    .values-tile-body { font-size: 13px; font-weight: 300; color: var(--slate); line-height: 1.65; }
+
+    /* ââ CONTACT ââ */
+    #contact { padding-top: 120px; padding-bottom: 120px; }
+    .contact-grid { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 0 48px; align-items: start; }
+    .contact-statement {
+      font-size: clamp(28px, 3.5vw, 52px); font-weight: 200;
+      line-height: 1.15; letter-spacing: -.025em; color: var(--ink);
+    }
+    .contact-statement em { font-style: italic; color: var(--slate); }
+    .contact-links { display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
+    .contact-link { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
+    .contact-link-label {
+      font-family: var(--mono); font-size: 9px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--mid); width: 70px; flex-shrink: 0;
+    }
+    .contact-link-value {
+      font-size: 14px; font-weight: 300; color: var(--slate);
+      border-bottom: 1px solid transparent; transition: all .2s ease;
+    }
+    .contact-link:hover .contact-link-value { color: var(--ink); border-bottom-color: var(--ink); }
+
+    /* ââ FOOTER ââ */
+    footer {
+      border-top: 1px solid var(--rule); padding: 28px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-family: var(--mono); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--mid); }
+    .footer-back { font-family: var(--mono); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color .2s; }
+    .footer-back:hover { color: var(--ink); }
+
+    /* ââ FADE UP ââ */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ââââââââââââââââââââââââââââââââââââââ
+       MOBILE â max-width: 768px
+    ââââââââââââââââââââââââââââââââââââââ */
+    @media (max-width: 768px) {
+
+      /* Cursor off on touch */
+      body { cursor: auto; }
+      #cursor, #cursor-ring { display: none; }
+
+      /* Nav */
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      .nav-burger { display: flex; cursor: pointer; }
+
+      /* Sections */
+      section { padding: 0 24px; }
+      .values-section { padding: 0 24px; }
+
+      /* Hero */
+      #hero { grid-template-columns: 1fr; padding-top: 100px; padding-bottom: 60px; gap: 40px; }
+      .hero-right { border-left: none; border-top: 1px solid var(--rule); padding-left: 0; padding-top: 32px; }
+      .hero-descriptor { max-width: 100%; }
+      .scroll-indicator { margin-top: 40px; }
+
+      /* About */
+      #about { grid-template-columns: 1fr; gap: 28px; padding-top: 72px; padding-bottom: 72px; }
+
+      /* Interests */
+      #interests { grid-template-columns: 1fr; gap: 20px; padding-top: 48px; padding-bottom: 48px; }
+
+      /* Work */
+      #work { padding-top: 72px; padding-bottom: 72px; }
+      .work-header { grid-template-columns: 1fr; gap: 16px; margin-bottom: 36px; }
+      .project-item { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
+      .project-item:hover { margin: 0; padding-left: 0; padding-right: 0; background: none; }
+      .project-tags { flex-direction: row; align-items: flex-start; flex-wrap: wrap; }
+      .project-title { font-size: 18px; }
+
+      /* Resume */
+      #resume { padding-top: 72px; padding-bottom: 72px; }
+      .resume-header { grid-template-columns: 1fr; gap: 20px; margin-bottom: 40px; }
+      .resume-grid { grid-template-columns: 1fr; gap: 0; }
+      .resume-grid > div + div { margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 48px; }
+
+      /* Quote */
+      .quote-block { padding: 60px 24px; }
+
+      /* Values */
+      .values-inner { grid-template-columns: 1fr; gap: 24px; padding-top: 60px; padding-bottom: 60px; }
+      .values-grid { grid-template-columns: 1fr; border-left: none; }
+      .values-tile { border-right: none !important; border-bottom: 1px solid var(--rule) !important; padding: 24px 0; }
+      .values-tile:last-child { border-bottom: none !important; }
+
+      /* Contact */
+      #contact { padding-top: 72px; padding-bottom: 72px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+      .contact-links { padding-top: 0; }
+      .contact-link-value { font-size: 13px; word-break: break-all; }
+
+      /* Footer */
+      footer { padding: 20px 24px; flex-direction: column; gap: 12px; text-align: center; }
+    }
+
+    /* ââââââââââââââââââââââââââââââââââââââ
+       TABLET â 769px to 1024px
+    ââââââââââââââââââââââââââââââââââââââ */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      nav { padding: 24px 32px; }
+      section { padding: 0 32px; }
+      .values-section { padding: 0 32px; }
+      .quote-block { padding: 72px 32px; }
+      #hero { grid-template-columns: 1fr 1fr; gap: 32px; }
+      #about { grid-template-columns: 160px 1fr 1fr; gap: 0 32px; }
+      #interests { grid-template-columns: 160px 1fr; gap: 32px; }
+      .work-header { grid-template-columns: 160px 1fr; gap: 32px; }
+      .project-item { grid-template-columns: 160px 1fr 140px; gap: 32px; }
+      .project-item:hover { margin: 0 -32px; padding-left: 32px; padding-right: 32px; }
+      .resume-header { grid-template-columns: 160px 1fr; gap: 32px; }
+      .resume-grid { grid-template-columns: 160px 1fr 1fr; gap: 0 32px; }
+      .values-inner { grid-template-columns: 160px 1fr; gap: 32px; }
+      .contact-grid { grid-template-columns: 160px 1fr 1fr; gap: 0 32px; }
+      footer { padding: 24px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Nav -->
+  <nav>
+    <a href="#hero" class="nav-name">Himanshu Pandey</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#resume">CV</a></li>
+      <li><a href="#values">Values</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <ul class="nav-mobile">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#resume">CV</a></li>
+    <li><a href="#values">Values</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-index">Specialist Architect â 2026</p>
+      <h1 class="hero-name">Himanshu<br /><em>Pandey</em></h1>
+      <div class="scroll-indicator">
+        <span class="scroll-line"></span>
+        Scroll to explore
+      </div>
+    </div>
+    <div class="hero-right">
+      <p class="hero-meta">Accenture &nbsp;Â·&nbsp; Washington, DC</p>
+      <p class="hero-descriptor">
+        Specialist Architect thinking in queues, events, and eventual consistency â influenced by technology, pop culture, philosophy, dogs, and ink.
+      </p>
+      <div class="hero-tags">
+        <span class="tag">Async Architecture</span>
+        <span class="tag">Salesforce</span>
+        <span class="tag">Inclusivity</span>
+        <span class="tag">Accessibility</span>
+        <span class="tag">Thought Leadership</span>
+        <span class="tag">Community</span>
+        <span class="tag">Mental Health</span>
+        <span class="tag">Equality</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <span class="section-label fade-up">01 â About</span>
+    <div class="about-lead fade-up">
+      Systems that emit.<br />
+      <strong>Humans</strong> who listen.<br />
+      <em style="font-style:italic;color:var(--slate)">Everything in between.</em>
+    </div>
+    <div class="about-body fade-up">
+      <p>I'm Himanshu â a Specialist Architect at Accenture, currently based in Washington, DC. I think in events, queues, and eventual consistency. I design systems the way good conversations work: asynchronous, non-blocking, and resilient to failure.</p>
+      <p>Beyond the architecture, I lead with inclusion. As Community Group Leader for the Salesforce Equality Group, APAC, and as an organizer of Delhi Dreamin', I believe the best-designed ecosystems are the ones that don't leave anyone waiting at the dead-letter queue.</p>
+      <p>I'm a United Nations Free and Equal advocate, a competitive rhetorician, and a voice in official mental health initiatives â including <em>It's Ok To Talk (IOTT)</em>, a nationwide digital program turning youth mental health conversations into systemic change. I care about equality and women's empowerment not as side causes, but as load-bearing pillars.</p>
+      <p>Off the clock: philosophy, pop culture, music, books, ink â and rescuing dogs, because some things don't need a systems rationale.</p>
+    </div>
+  </section>
+
+  <!-- Interests -->
+  <section id="interests">
+    <span class="section-label fade-up">â Interests</span>
+    <div class="interests-list fade-up">
+      <div class="interest-item"><span class="interest-bullet">01</span><span class="interest-label">Rescuing Dogs</span></div>
+      <div class="interest-item"><span class="interest-bullet">02</span><span class="interest-label">Getting Inked</span></div>
+      <div class="interest-item"><span class="interest-bullet">03</span><span class="interest-label">Philosophy</span></div>
+      <div class="interest-item"><span class="interest-bullet">04</span><span class="interest-label">Pop Culture</span></div>
+      <div class="interest-item"><span class="interest-bullet">05</span><span class="interest-label">Music</span></div>
+      <div class="interest-item"><span class="interest-bullet">06</span><span class="interest-label">Reading</span></div>
+      <div class="interest-item"><span class="interest-bullet">07</span><span class="interest-label">Mental Health Advocacy</span></div>
+      <div class="interest-item"><span class="interest-bullet">08</span><span class="interest-label">Equality &amp; Women Empowerment</span></div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work">
+    <div class="work-header">
+      <span class="section-label fade-up">02 â Selected Work</span>
+      <p class="work-intro fade-up">Architecture, community leadership, and thought leadership across the Salesforce ecosystem and beyond.</p>
+    </div>
+    <div class="projects-list">
+
+      <div class="project-item fade-up">
+        <span class="project-year">Ongoing</span>
+        <div>
+          <h3 câââââââââââââââââââââââââââââââââ */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      nav { padding: 24px 32px; }
+      section { padding: 0 32px; }
+      .values-section { padding: 0 32px; }
+      .quote-block { padding: 72px 32px; }
+      #hero { grid-template-columns: 1fr 1fr; gap: 32px; }
+      #about { grid-template-columns: 160px 1fr 1fr; gap: 0 32px; }
+      #interests { grid-template-columns: 160px 1fr; gap: 32px; }
+      .work-header { grid-template-columns: 160px 1fr; gap: 32px; }
+      .project-item { grid-template-columns: 160px 1fr 140px; gap: 32px; }
+      .project-item:hover { margin: 0 -32px; padding-left: 32px; padding-right: 32px; }
+      .resume-header { grid-template-columns: 160px 1fr; gap: 32px; }
+      .resume-grid { grid-template-columns: 160px 1fr 1fr; gap: 0 32px; }
+      .values-inner { grid-template-columns: 160px 1fr; gap: 32px; }
+      .contact-grid { grid-template-columns: 160px 1fr 1fr; gap: 0 32px; }
+      footer { padding: 24px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Nav -->
+  <nav>
+    <a href="#hero" class="nav-name">Himanshu Pandey</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#resume">CV</a></li>
+      <li><a href="#values">Values</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <ul class="nav-mobile">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#resume">CV</a></li>
+    <li><a href="#values">Values</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-index">Specialist Architect â 2026</p>
+      <h1 class="hero-name">Himanshu<br /><em>Pandey</em></h1>
+      <div class="scroll-indicator">
+        <span class="scroll-line"></span>
+        Scroll to explore
+      </div>
+    </div>
+    <div class="hero-right">
+      <p class="hero-meta">Accenture &nbsp;Â·&nbsp; Washington, DC</p>
+      <p class="hero-descriptor">
+        Specialist Architect thinking in queues, events, and eventual consistency â influenced by technology, pop culture, philosophy, dogs, and ink.
+      </p>
+      <div class="hero-tags">
+        <span class="tag">Async Architecture</span>
+        <span class="tag">Salesforce</span>
+        <span class="tag">Inclusivity</span>
+        <span class="tag">Accessibility</span>
+        <span class="tag">Thought Leadership</span>
+        <span class="tag">Community</span>
+        <span class="tag">Mental Health</span>
+        <span class="tag">Equality</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <span class="section-label fade-up">01 â About</span>
+    <div class="about-lead fade-up">
+      Systems that emit.<br />
+      <strong>Humans</strong> who listen.<br />
+      <em style="font-style:italic;color:var(--slate)">Everything in between.</em>
+    </div>
+    <div class="about-body fade-up">
+      <p>I'm Himanshu â a Specialist Architect at Accenture, currently based in Washington, DC. I think in events, queues, and eventual consistency. I design systems the way good conversations work: asynchronous, non-blocking, and resilient to failure.</p>
+      <p>Beyond the architecture, I lead with inclusion. As Community Group Leader for the Salesforce Equality Group, APAC, and as an organizer of Delhi Dreamin', I believe the best-designed ecosystems are the ones that don't leave anyone waiting at the dead-letter queue.</p>
+      <p>I'm a United Nations Free and Equal advocate, a competitive rhetorician, and a voice in official mental health initiatives â including <em>It's Ok To Talk (IOTT)</em>, a nationwide digital program turning youth mental health conversations into systemic change. I care about equality and women's empowerment not as side causes, but as load-bearing pillars.</p>
+      <p>Off the clock: philosophy, pop culture, music, books, ink â and rescuing dogs, because some things don't need a systems rationale.</p>
+    </div>
+  </section>
+
+  <!-- Interests -->
+  <section id="interests">
+    <span class="section-label fade-up">â Interests</span>
+    <div class="interests-list fade-up">
+      <div class="interest-item"><span class="interest-bullet">01</span><span class="interest-label">Rescuing Dogs</span></div>
+      <div class="interest-item"><span class="interest-bullet">02</span><span class="interest-label">Getting Inked</span></div>
+      <div class="interest-item"><span class="interest-bullet">03</span><span class="interest-label">Philosophy</span></div>
+      <div class="interest-item"><span class="interest-bullet">04</span><span class="interest-label">Pop Culture</span></div>
+      <div class="interest-item"><span class="interest-bullet">05</span><span class="interest-label">Music</span></div>
+      <div class="interest-item"><span class="interest-bullet">06</span><span class="interest-label">Reading</span></div>
+      <div class="interest-item"><span class="interest-bullet">07</span><span class="interest-label">Mental Health Advocacy</span></div>
+      <div class="interest-item"><span class="interest-bullet">08</span><span class="interest-label">Equality &amp; Women Empowerment</span></div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work">
+    <div class="work-header">
+      <span class="section-label fade-up">02 â Selected Work</span>
+      <p class="work-intro fade-up">Architecture, community leadership, and thought leadership across the Salesforce ecosystem and beyond.</p>
+    </div>
+    <div class="projects-list">
+
+      <div class="project-item fade-up">
+        <span class="project-year">Ongoing</span>
+        <div>
+          <h3 class="project-title">Delhi Dreamin' â Organizer</h3>
+          <p class="project-desc">One of India's leading Salesforce community conferences â built from the ground up by practitioners, for practitioners. Delhi Dreamin' is where the ecosystem gathers to learn, share, and grow. Organizing it means designing an event the way you'd design a good system: for scale, for people, and with care.</p>
+          <a href="https://www.delhidreamin.com" target="_blank" rel="noopener" class="project-link">delhidreamin.com â</a>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Community</span>
+          <span class="project-tag">Salesforce</span>
+          <span class="project-tag">Leadership</span>
+        </div>
+      </div>
+
+      <div class="project-item fade-up">
+        <span class="project-year">Ongoing</span>
+        <div>
+          <h3 class="project-title">Salesforce Equality Group â Community Group Leader, APAC</h3>
+          <p class="project-desc">Leading the APAC chapter of the Salesforce Equality Group â fostering inclusive spaces within the Salesforce ecosystem across the Asia-Pacific region. Community is infrastructure. If it isn't equitable by design, it's technical debt.</p>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Inclusivity</span>
+          <span class="project-tag">Salesforce</span>
+          <span class="project-tag">APAC</span>
+        </div>
+      </div>
+
+      <div class="project-item fade-up">
+        <span class="project-year">Ongoing</span>
+        <div>
+          <h3 class="project-title">Journey to Salesforce â Mentor</h3>
+          <p class="project-desc">Mentoring career-changers and early-career professionals into the Salesforce ecosystem. Every strong ecosystem is only as good as its onboarding experience â reducing friction for people entering the platform is architecture work too.</p>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Mentorship</span>
+          <span class="project-tag">Salesforce</span>
+        </div>
+      </div>
+
+      <div class="project-item fade-up">
+        <span class="project-year">Ongoing</span>
+        <div>
+          <h3 class="project-title">SF DIYs â Salesforce Blog</h3>
+          <p class="project-desc">Writing about Salesforce architecture, patterns, and the ecosystem â in plain language, for practitioners. Because good documentation is also a form of inclusivity.</p>
+          <a href="https://sfdiys.wordpress.com/" target="_blank" rel="noopener" class="project-link">sfdiys.wordpress.com â</a>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Writing</span>
+          <span class="project-tag">Salesforce</span>
+        </div>
+      </div>
+
+      <div class="project-item fade-up">
+        <span class="project-year">Ongoing</span>
+        <div>
+          <h3 class="project-title">International Conference Speaker</h3>
+          <p class="project-desc">Speaking at conferences globally on async architecture, inclusive technology, and the Salesforce ecosystem. Drop specific talk titles, events, or years and I'll list them out properly here.</p>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Speaking</span>
+          <span class="project-tag">Global</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Resume -->
+  <section id="resume">
+    <div class="resume-header">
+      <span class="section-label fade-up">03 â CV</span>
+      <div class="fade-up">
+        <p style="font-size:13px;color:var(--slate);line-height:1.7;max-width:420px;">Specialist Architect at Accenture. Community builder, international speaker, and inclusivity leader across the Salesforce ecosystem.</p>
+        <!-- CV download â unhide when PDF is ready
+        <a href="#" class="resume-dl-btn">â Download CV</a>
+        -->
+      </div>
+    </div>
+
+    <div class="resume-grid">
+      <div class="fade-up"><!-- spacer --></div>
+
+      <!-- Experience + Technical Skills -->
+      <div class="fade-up">
+        <p class="resume-col-title">Experience</p>
+
+        <div class="resume-entry">
+          <p class="resume-entry-year">Present</p>
+          <p class="resume-entry-title">Specialist Architect</p>
+          <p class="resume-entry-place">Accenture &nbsp;Â·&nbsp; Washington, DC</p>
+        </div>
+
+        <div class="resume-entry">
+          <p class="resume-entry-year">Ongoing</p>
+          <p class="resume-entry-title">Community Group Leader, APAC</p>
+          <p class="resume-entry-place">Salesforce Equality Group</p>
+        </div>
+
+        <div class="resume-entry">
+          <p class="resume-entry-year">Ongoing</p>
+          <p class="resume-entry-title">Organizer</p>
+          <p class="resume-entry-place">Delhi Dreamin'</p>
+        </div>
+
+        <div class="skills-block">
+          <p class="resume-col-title">Technical Skills</p>
+
+          <div class="skills-category">
+            <p class="skills-label">Architecture</p>
+            <p class="skills-terms">Asynchronous &amp; Event-Driven Architecture Â· Event Sourcing Â· CQRS Â· Saga Pattern Â· Eventual Consistency Â· Idempotency Â· Message Queuing Â· Apache Kafka Â· Pub/Sub Â· Dead Letter Queues Â· Distributed Systems Â· Microservices Â· API Design Â· Choreography vs Orchestration</p>
+          </div>
+
+          <div class="skills-category">
+            <p class="skills-label">Salesforce</p>
+            <p class="skills-terms">Lightning Web Components (LWC) Â· Apex Â· SOQL Â· Platform Events Â· Change Data Capture (CDC) Â· Salesforce Flow &amp; Automation Â· Data Cloud Â· Integration Patterns Â· Named Credentials Â· Connected Apps Â· Salesforce Shield Â· Salesforce Well-Architected Framework Â· Multi-org Strategy Â· Experience Cloud</p>
+          </div>
+
+          <div class="skills-category">
+            <p class="skills-label">Platforms &amp; Practices</p>
+            <p class="skills-terms">REST &amp; GraphQL APIs Â· Cloud-Native Design Â· CI/CD Â· DevOps Â· Agile Â· Solution Architecture Â· Technical Documentation</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Community, Recognition, Exploring -->
+      <div class="fade-up">
+        <p class="resume-col-title">Community &amp; Recognition</p>
+
+        <div class="resume-entry">
+          <p class="resume-entry-year">Ongoing</p>
+          <p class="resume-entry-title">Mentor</p>
+          <p class="resume-entry-place">Journey to Salesforce</p>
+        </div>
+
+        <div class="resume-entry">
+          <p class="resume-entry-year">Ongoing</p>
+          <p class="resume-entry-title">International Conference Speaker</p>
+          <p class="resume-entry-place">Global</p>
+        </div>
+
+        <div class="resume-entry">
+          <p class="resume-entry-year">Graduate</p>
+          <p class="resume-entry-title">Computer Science (Majors)</p>
+          <p class="resume-entry-desc">Computer Science, by training. Systems thinker, by nature.</p>
+        </div>
+
+        <div class="resume-entry">
+          <p class="resume-entry-year">â</p>
+          <p class="resume-entry-title">Competitive Rhetorician</p>
+          <p class="resume-entry-place">Debate &amp; Argumentation</p>
+          <p class="resume-entry-desc">Expert-level competitive debater â trained in structured argumentation, logical reasoning, and persuasive delivery under pressure.</p>
+        </div>
+
+        <div class="exploring-block">
+          <p class="resume-col-title">Currently Exploring</p>
+          <div class="skills-category">
+            <p class="skills-label">AI &amp; Agentic Systems</p>
+            <p class="skills-terms">Agentic Systems Â· Multi-Agent Orchestration Â· Salesforce Agentforce Â· LLM Integration Patterns Â· AI-Augmented Architecture Â· Responsible AI &amp; Governance</p>
+          </div>
+          <div class="skills-category">
+            <p class="skills-label">Intersection</p>
+            <p class="exploring-prose">How async architecture principles apply to agentic workflows â designing AI systems that are non-blocking, observable, and fail gracefully. Exploring where inclusive design and AI governance converge.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <div class="quote-block">
+    <p class="quote-text fade-up">"Architecture is just empathy,<br />at scale."</p>
+    <p class="quote-attr fade-up">â Himanshu Pandey</p>
+  </div>
+
+  <!-- Values & Causes -->
+  <section id="values" class="values-section">
+    <div class="values-inner">
+      <span class="section-label fade-up">04 â Values &amp; Causes</span>
+      <div class="values-grid fade-up">
+        <div class="values-tile">
+          <p class="values-tile-label">UN Free &amp; Equal</p>
+          <p class="values-tile-body">Advocate for the UN's global campaign for equal rights, dignity, and fair treatment for every human being â without exception.</p>
+        </div>
+        <div class="values-tile">
+          <p class="values-tile-label">It's Ok To Talk (IOTT)</p>
+          <p class="values-tile-body">Associated with IOTT â a Digital Youth Mental Health Program turning conversations into nationwide change.</p>
+        </div>
+        <div class="values-tile">
+          <p class="values-tile-label">Equality &amp; Women Empowerment</p>
+          <p class="values-tile-body">Diversity isn't a feature flag â it's a foundation. Active in spaces that amplify underrepresented voices in tech and beyond.</p>
+        </div>
+        <div class="values-tile">
+          <p class="values-tile-label">DIY Advocacy</p>
+          <p class="values-tile-body">Grassroots action, self-initiated. Waiting for permission to make things better is its own kind of latency.</p>
+        </div>
+        <div class="values-tile">
+          <p class="values-tile-label">Mental Health</p>
+          <p class="values-tile-body">High-performance systems need healthy humans behind them. Open conversations about mental health aren't optional â they're architecture.</p>
+        </div>
+        <div class="values-tile">
+          <p class="values-tile-label">Rescuing Dogs</p>
+          <p class="values-tile-body">Some things don't need a systems rationale. Rescue, rehabilitate, repeat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="contact-grid">
+      <span class="section-label fade-up">05 â Contact</span>
+      <h2 class="contact-statement fade-up">
+        The queue is open.<br />
+        <em>Drop a message.</em>
+      </h2>
+      <div class="contact-links fade-up">
+        <a href="mailto:himanshupandey9198@gmail.com" class="contact-link">
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-value">himanshupandey9198@gmail.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/himp7/" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-value">linkedin.com/in/himp7</span>
+        </a>
+        <a href="https://github.com/himp7" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-link-label">GitHub</span>
+          <span class="contact-link-value">github.com/himp7</span>
+        </a>
+        <a href="https://sfdiys.wordpress.com/" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-link-label">Blog</span>
+          <span class="contact-link-value">sfdiys.wordpress.com</span>
+        </a>
+        <a href="https://www.delhidreamin.com" target="_blank" rel="noopener" class="contact-link">
+          <span class="contact-link-label">Community</span>
+          <span class="contact-link-value">delhidreamin.com</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span class="footer-copy">Â© 2026 Himanshu Pandey â All rights reserved</span>
+    <a href="#hero" class="footer-back">â Back to top</a>
+  </footer>
+
+  <script>
+    // ââ CURSOR (desktop only) ââ
+    const isTouch = window.matchMedia('(hover: none)').matches;
+    if (!isTouch) {
+      const cursor = document.getElementById('cursor');
+      const ring   = document.getElementById('cursor-ring');
+      let mx = 0, my = 0, rx = 0, ry = 0;
+
+      document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        cursor.style.opacity = '1';
+        ring.style.opacity   = '1';
+        cursor.style.left = mx + 'px';
+        cursor.style.top  = my + 'px';
+      });
+      document.addEventListener('mouseleave', () => {
+        cursor.style.opacity = '0';
+        ring.style.opacity   = '0';
+      });
+      (function lagRing() {
+        rx += (mx - rx) * 0.1;
+        ry += (my - ry) * 0.1;
+        ring.style.left = rx + 'px';
+        ring.style.top  = ry + 'px';
+        requestAnimationFrame(lagRing);
+      })();
+      document.querySelectorAll('a, button, .project-item, .tag, .interest-item').forEach(el => {
+        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+      });
+    }
+
+    // ââ HAMBURGER NAV ââ
+    const burger = document.querySelector('.nav-burger');
+    const mobileMenu = document.querySelector('.nav-mobile');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+    document.querySelectorAll('.nav-mobile a').forEach(a => {
+      a.addEventListener('click', () => {
+        burger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ââ FADE UP ââ
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -20px 0px' });
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.fade-up').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) el.classList.add('visible');
+      });
+    });
+  </script>
+</body>
+</html>
